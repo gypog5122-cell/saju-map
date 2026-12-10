@@ -142,15 +142,8 @@ h2.mk{font-size:17px;font-weight:800;margin:26px 0 10px;padding-top:16px;border-
   <div class="ctl"><label>무엇으로 칠할까</label>
     <div class="seg" id="modeSeg">
       <button data-m="dom" class="on">가장 많은 오행</button>
-      <button data-m="dm">일간 오행</button>
       <button data-m="count">한 오행의 개수</button>
       <button data-m="distinct">오행 몇 가지</button>
-    </div>
-  </div>
-  <div class="ctl"><label>목(木) 색</label>
-    <div class="seg" id="mokSeg">
-      <button data-c="blue" class="on">청(靑) — 전통</button>
-      <button data-c="green">초록</button>
     </div>
   </div>
   <div class="ctl" id="elCtl" style="display:none"><label>오행</label>
@@ -197,8 +190,8 @@ h2.mk{font-size:17px;font-weight:800;margin:26px 0 10px;padding-top:16px;border-
 
 <div class="how">
   <div><b class="t"><span class="num">1</span>멀리서 — 무늬 읽기</b>
-    전체 보기에서는 큰 칸 3,600개가 만드는 결이 보인다. "일간 오행"으로 바꾸면 세로 띠(일간이 10일마다 돈다)가,
-    "가장 많은 오행"에서는 년·일의 조합이 만드는 체크무늬가 드러난다.</div>
+    전체 보기에서는 큰 칸 3,600개가 만드는 결이 보인다. 년·일의 조합이 만드는 <b>체크무늬</b>가 드러나고,
+    토(土)가 가장 흔해 노란 기운이 두드러진다.</div>
   <div><b class="t"><span class="num">2</span>중간 — 큰 칸 하나</b>
     큰 칸 하나 = 같은 년주·일주를 가진 사주 144개. 가로로 월(寅→丑), 세로로 시(子→亥)가 흐른다.
     확대하면 위·왼쪽 눈금에 시·월이 나타난다.</div>
@@ -328,10 +321,8 @@ const BR='子丑寅卯辰巳午未申酉戌亥', BR_K='자축인묘진사오미�
 const SE=[0,0,1,1,2,2,3,3,4,4];             // 천간 → 오행
 const BE=[4,2,0,0,2,1,1,2,3,3,2,4];         // 지지 → 오행
 const EL=['목','화','토','금','수'], ELH=['木','火','土','金','水'];
-let ELC=['#2f7aa8','#c8372d','#d9a520','#a9adb6','#1f2430'];   // 목 = 청(靑). 초록은 적록색약 ΔE 5.8로 탈락
-const MOK_BLUE='#2f7aa8', MOK_GREEN='#3f8f5a';
-let ELDEEP=['#1f5b80','#a3241b','#9a6f00','#4f5560','#1f2430'];
-const MOKD_BLUE='#1f5b80', MOKD_GREEN='#1f6b3a';
+const ELC=['#2f7aa8','#c8372d','#d9a520','#a9adb6','#1f2430'];   // 목 = 청(靑). 초록은 적록색약 ΔE 5.8로 탈락
+const ELDEEP=['#1f5b80','#a3241b','#9a6f00','#4f5560','#1f2430'];
 const TIE='#e9e1cf', PAPER='#fbf9f4';
 const MONTH_TERM=['입춘','경칩','청명','입하','망종','소서','입추','백로','한로','입동','대설','소한'];
 const HOUR_T=['23–01','01–03','03–05','05–07','07–09','09–11','11–13','13–15','15–17','17–19','19–21','21–23'];
@@ -364,10 +355,6 @@ const MODES={
     cats:()=>EL.map((e,i)=>({name:`${e}(${ELH[i]})가 가장 많음`,color:ELC[i]})).concat([{name:'동률 (1등이 둘 이상)',color:TIE}]),
     cls:(c)=>{let mx=-1,mi=-1,tie=false;for(let i=0;i<5;i++){if(c[i]>mx){mx=c[i];mi=i;tie=false}else if(c[i]===mx)tie=true}return tie?5:mi},
     verdict:(c)=>{const k=MODES.dom.cls(c);return k===5?'1등 오행이 둘 이상 — 동률':`가장 많은 오행: <b>${EL[k]}(${ELH[k]})</b> ${c[k]}개`}},
-  dm:{desc:'일간(태어난 날의 천간)의 오행 색. 일간은 일주를 따라 10칸 주기로 돌아 세로 띠가 생긴다.',
-    cats:()=>EL.map((e,i)=>({name:`일간이 ${e}(${ELH[i]})`,color:ELC[i]})),
-    cls:(c,p)=>SE[p.day[0]],
-    verdict:(c,p)=>`일간: <b>${STEM[p.day[0]]}(${STEM_K[p.day[0]]})</b> — ${EL[SE[p.day[0]]]}(${ELH[SE[p.day[0]]]})`},
   count:{desc:'고른 오행이 여덟 글자 중 몇 개인지. 흰 칸(0개)은 그 오행이 아예 없는 사주.',
     cats:()=>Array.from({length:9},(_,v)=>({name:v===0?`${EL[selEl]} 없음 (0개)`:`${EL[selEl]} ${v}개`,color:v===0?PAPER:mix('#f3efe4',ELDEEP[selEl],Math.min(1,0.18+v/5.2))})),
     cls:(c)=>c[selEl],
@@ -612,11 +599,6 @@ document.querySelectorAll('#modeSeg button').forEach(b=>b.onclick=()=>{
   mode=b.dataset.m;document.getElementById('elCtl').style.display=mode==='count'?'':'none';build();
 });
 document.getElementById('elSel').onchange=e=>{selEl=+e.target.value;build()};
-document.querySelectorAll('#mokSeg button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('#mokSeg button').forEach(x=>x.classList.toggle('on',x===b));
-  const blue=b.dataset.c==='blue';
-  ELC[0]=blue?MOK_BLUE:MOK_GREEN; ELDEEP[0]=blue?MOKD_BLUE:MOKD_GREEN; build();
-});
 
 // 찾아가기
 const fY=document.getElementById('fY'),fM=document.getElementById('fM'),fD=document.getElementById('fD'),fH=document.getElementById('fH');

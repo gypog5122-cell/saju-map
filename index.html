@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사주, 분류의 해상도</title>
-<meta name="claude:search" content="혈액형·별자리·16Personalities·사주 네 분류 체계의 칸 수를 같은 518,400명으로 비교한 기말과제 데이터시각화 다섯 편을 왼쪽 메뉴로 묶은 모음. A4 인쇄판, 줄 세우기 시뮬레이션, 타이포그래피 판, 확대지도, 720×720 격자지도.">
+<meta name="claude:search" content="혈액형·별자리·16Personalities·사주 네 분류 체계의 칸 수를 같은 518,400명으로 비교한 기말과제 데이터시각화 여섯 편을 왼쪽 메뉴로 묶은 모음. A4 인쇄판, 줄 세우기 시뮬레이션, 타이포그래피 판, 확대지도, 720×720 격자지도.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -73,7 +73,7 @@ body{display:flex;background:var(--paper);color:var(--ink);overflow:hidden;word-
   <div class="brand">
     <div class="kick">기말과제 · 데이터시각화</div>
     <h1>사주, 분류의 해상도</h1>
-    <p>같은 <b>518,400명</b>을 혈액형·별자리·16Personalities·사주 네 체계로 나눈 다섯 가지 그림.
+    <p>같은 <b>518,400명</b>을 혈액형·별자리·16Personalities·사주 네 체계로 나눈 여섯 가지 그림.
        비교하는 것은 <b>분류 칸의 수</b>이지 성격 설명력이 아니다.</p>
   </div>
   <div class="menu" id="menu">
@@ -102,11 +102,16 @@ body{display:flex;background:var(--paper);color:var(--ink);overflow:hidden;word-
     <span class="t">사주 518,400개 지도 — 720×720 한 장</span>
     <span class="d">칸 하나가 사주 하나. 멀리서는 오행의 무늬, 확대하면 여덟 글자가 보인다.</span>
   </button>
+  <button type="button" data-i="5" aria-current="false">
+    <span class="no">6 · 아이콘900</span>
+    <span class="t">아이콘 하나가 900명</span>
+    <span class="d">아이콘 한 개를 집어내 확대하면 점 900개다. 그중 한 점이 사주의 한 명이다.</span>
+  </button>
   </div>
   <div class="foot">
     <button type="button" id="again">↻ 이 그림 다시</button>
     <p>왼쪽에서 그림을 고른다. 메뉴에 초점이 있으면
-       <kbd>1</kbd>~<kbd>5</kbd> 와 <kbd>←</kbd> <kbd>→</kbd> 로도 넘어간다.</p>
+       <kbd>1</kbd>~<kbd>6</kbd> 와 <kbd>←</kbd> <kbd>→</kbd> 로도 넘어간다.</p>
   </div>
 </nav>
 
@@ -2054,11 +2059,95 @@ resize();build();
 </body>
 </html>
 </script>
+<script type="text/html" id="v5"><!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>같은 유형, 얼마나 작은 칸인가</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf8f3;--ink:#191714;--body:#4d4842;--muted:#8b8378;--rule:#e4ddcf;--line:#cfc5b2;--red:#b3261e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',sans-serif}main{max-width:1400px;margin:auto;padding:36px 42px 24px}h1{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:38px;letter-spacing:-.035em;line-height:1.25;margin:0 0 15px}.intro{margin:0;color:var(--body);font-size:15px;line-height:1.8}.intro strong{color:var(--ink)}.legend{display:flex;align-items:center;gap:10px;margin-top:22px;padding-top:15px;border-top:1px solid var(--line);font-size:14px}.legend svg{width:14px;height:24px}.legend span:last-child{margin-left:auto;color:var(--muted);font-size:12px}.figure{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}.stage{min-width:0}.stage h2{font-size:15px;font-weight:700;margin:0 0 8px}.stage h2 span{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}.drawing{display:block;width:100%;height:auto}svg text{font-family:'Noto Sans KR',sans-serif;fill:var(--ink)}.label{font-size:14px;font-weight:700}.meta{font-size:11px;fill:var(--muted)}.number{font-family:'Anton',sans-serif;font-size:28px}.unit{font-size:15px}.note{font-size:12px;fill:var(--body)}.red{fill:var(--red)}.line{fill:none;stroke:var(--line);stroke-width:1}.red-line{fill:none;stroke:var(--red);stroke-width:1}.reading{border-top:1px solid var(--line);padding-top:17px;display:flex;gap:24px;justify-content:space-between;align-items:baseline;margin-top:4px}.thesis{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:700;margin:0}.context{color:var(--body);font-size:12px;margin:0;line-height:1.8}footer{margin-top:17px;font-size:11px;color:var(--muted);line-height:1.8}footer p{margin:0}
+@media(min-width:1100px) and (max-height:1000px){main{padding-top:20px}h1{font-size:32px}.figure{margin-top:14px}.legend{margin-top:12px}.drawing{max-height:440px}.reading{padding-top:12px}footer{margin-top:10px}}
+@media(max-width:760px){main{padding:25px 18px}h1{font-size:29px}.intro{font-size:13px}.legend{flex-wrap:wrap;font-size:13px}.legend span:last-child{margin-left:24px;width:100%}.figure{grid-template-columns:1fr;gap:26px}.stage h2{font-size:14px}.stage h2 span{display:block;margin:5px 0 0}.drawing{margin-top:10px}.reading{display:block}.thesis{font-size:17px;line-height:1.7}.context{margin-top:12px}footer{font-size:10px}}
+</style>
+</head>
+<body><main>
+
+<!-- 첨부 2의 원본 파일에서 가져온 동일한 사람 실루엣. 모든 단계가 이를 공유한다. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><g id="person"><circle cx="12" cy="5.4" r="5"/><rect x="3.4" y="11.6" width="17.2" height="15.4" rx="4.6"/><rect x="5.4" y="25.4" width="5.6" height="13.8" rx="2.2"/><rect x="13" y="25.4" width="5.6" height="13.8" rx="2.2"/></g></defs></svg>
+<div class="legend"><svg viewBox="0 0 24 40" aria-hidden="true"><use href="#person" fill="#191714"/></svg><strong>아이콘 1개 = 900명</strong><span>전체 518,400명 = 아이콘 576개</span></div>
+<div class="figure">
+<section class="stage"><h2>같은 유형에 속하는 인원 <span>아이콘의 크기와 간격은 같습니다.</span></h2>
+<svg class="drawing" viewBox="0 0 600 470" role="img" aria-labelledby="grid-title grid-desc"><title id="grid-title">네 분류 체계의 같은 유형 인원</title><desc id="grid-desc">혈액형 144개, 별자리 48개, 16Personalities 36개의 사람 아이콘. 사주는 아이콘의 900분의 1입니다. 16Personalities 격자에서 아이콘 하나를 골라 오른쪽으로 확대합니다.</desc>
+<g id="grids"></g>
+<rect x="403" y="215" width="15" height="23" rx="2" class="red-line"/>
+<path d="M418 226 L451 140 H599 M592 136 L599 140 L592 144" class="red-line"/>
+<text x="454" y="127" class="note red">이 아이콘 하나를 확대</text>
+<use href="#person" transform="translate(490 328) scale(.43)" fill="none" stroke="#cfc5b2" stroke-width="1.4"/>
+<text x="478" y="310" class="note">한 개도 못 채움</text>
+<path d="M0 351 H590" class="line"/>
+<text x="0" y="376" class="label">혈액형 (ABO)</text><text x="0" y="407" class="number">129,600<tspan class="unit">명</tspan></text><text x="0" y="429" class="meta">4유형 · 아이콘 144개</text>
+<text x="170" y="376" class="label">별자리 (태양궁)</text><text x="170" y="407" class="number">43,200<tspan class="unit">명</tspan></text><text x="170" y="429" class="meta">12유형 · 아이콘 48개</text>
+<text x="340" y="376" class="label">16Personalities</text><text x="340" y="407" class="number">32,400<tspan class="unit">명</tspan></text><text x="340" y="429" class="meta">16유형 · 아이콘 36개</text>
+<text x="478" y="376" class="label">사주 네 기둥</text><text x="478" y="407" class="number red">1<tspan class="unit red">명</tspan></text><text x="478" y="429" class="meta">518,400유형</text><text x="478" y="449" class="note red">1/900 아이콘</text>
+</svg></section>
+<section class="stage"><h2>아이콘 하나의 내부 <span>같은 사람 모양을 점으로 펼칩니다.</span></h2>
+<svg class="drawing" viewBox="0 0 600 470" role="img" aria-labelledby="zoom-title zoom-desc"><title id="zoom-title">한 사람 아이콘 안의 정확히 900점</title><desc id="zoom-desc">원본과 같은 실루엣 안에 같은 크기의 점 900개가 있습니다. 빨간 점은 하나이며 균등 분할 비교에서 사주 한 유형에 속하는 한 명을 뜻합니다. 확대는 단위 설명이며 체계 사이의 교차분포가 아닙니다.</desc>
+<path d="M0 140 H25 M70 140 L220 34 M70 210 L204 422" class="line"/>
+<use href="#person" transform="translate(27 140) scale(1.8)" fill="#191714"/>
+<text x="48" y="235" text-anchor="middle" class="note">아이콘 1개</text><text x="48" y="255" text-anchor="middle" class="label">900명</text>
+<g id="expanded-dots" transform="translate(150 30) scale(10)"></g>
+<g id="callout"></g>
+<text x="300" y="449" text-anchor="middle" class="note">30 × 30 = 900점 분량을 사람 모양으로 재배열</text>
+</svg></section>
+</div>
+<div class="reading"><p class="thesis">사주를 개인화 분류 시스템으로 읽다.</p><p class="context">518,400 = 년주 60 × 월지 12 × 일주 60 × 시지 12<br>사주 네 기둥의 한 유형은 이 비교에서 1명에 해당합니다.</p></div>
+<footer><p>균등 분할을 가정한 분류 세분성 비교입니다. 실제 유형별 빈도나 예측 정확도를 뜻하지 않습니다. 확대는 단위 설명입니다.</p><p>형식 — Pictorial Unit Chart (Isotype) · 사람 아이콘의 단위 확대</p></footer>
+<noscript>이 그림의 아이콘과 점을 표시하려면 JavaScript를 켜 주세요.</noscript>
+</main>
+<script>
+'use strict';
+const ink='#191714',red='#b3261e';
+let grids='';
+for(const [id,n,cols,x] of [['abo',144,12,0],['zodiac',48,12,170],['personalities',36,6,340]]){
+ grids+=`<g id="${id}" fill="${ink}">`;
+ for(let i=0;i<n;i++)grids+=`<use class="unit-icon" href="#person" transform="translate(${x+(i%cols)*13} ${350-Math.ceil(n/cols)*22+Math.floor(i/cols)*22}) scale(.43)"/>`;
+ grids+='</g>';
+}
+document.getElementById('grids').innerHTML=grids;
+// 원본의 원과 둥근 직사각형의 합집합으로 사람 실루엣을 판정한다.
+// 점의 반지름만큼 윤곽 안쪽에 배치하므로 가장자리 점도 잘리지 않는다.
+function roundedRect(x,y,a,b,w,h,r){const dx=Math.max(a+r-x,0,x-(a+w-r)),dy=Math.max(b+r-y,0,y-(b+h-r));return dx*dx+dy*dy<=r*r}
+function inside(x,y,m=.23){return (x-12)**2+(y-5.4)**2<=(5-m)**2||roundedRect(x,y,3.4+m,11.6+m,17.2-2*m,15.4-2*m,4.6-m)||roundedRect(x,y,5.4+m,25.4+m,5.6-2*m,13.8-2*m,2.2-m)||roundedRect(x,y,13+m,25.4+m,5.6-2*m,13.8-2*m,2.2-m)}
+// 동일 간격의 격자에서 실루엣 내부 좌표를 선택. 중복 없이 정확히 900개.
+const points=[],spacing=.6802;
+for(let j=0;j<Math.ceil(39/spacing);j++)for(let i=-17;i<=17;i++){
+ const x=12+(i+.5)*spacing,y=.4+j*spacing;
+ if(inside(x,y))points.push([x,y]);
+}
+if(points.length!==900)throw Error('900점 좌표 검증 실패');
+let selected=0;
+points.forEach(([x,y],i)=>{if((x-19)**2+(y-18)**2<(points[selected][0]-19)**2+(points[selected][1]-18)**2)selected=i});
+// 30 × 30 반복 = circle 900개. 사각 점판이 아니라 사람 모양의 좌표에 배치한다.
+let dots='';
+for(let row=0;row<30;row++)for(let col=0;col<30;col++){
+ const i=row*30+col,[x,y]=points[i];
+ dots+=`<circle class="person-dot${i===selected?' selected-dot':''}" data-index="${i+1}" cx="${x.toFixed(4)}" cy="${y.toFixed(4)}" r=".23" fill="${i===selected?red:ink}"/>`;
+}
+document.getElementById('expanded-dots').innerHTML=dots;
+const px=points[selected][0]*10+150,py=points[selected][1]*10+30;
+document.getElementById('callout').innerHTML=`<path d="M${px+4} ${py} H405" class="red-line"/><text x="415" y="${py-12}" class="label red">사주의 한 명</text><text x="415" y="${py+18}" class="number red">1<tspan class="unit red">명</tspan></text><text x="415" y="${py+42}" class="note">점 하나 = 한 사람</text>`;
+console.assert(document.querySelectorAll('#expanded-dots circle').length===900,'총 900점');
+console.assert(document.querySelectorAll('#expanded-dots .selected-dot').length===1,'빨간 점 1개');
+<\/script>
+</body></html>
+</script>
 
 <script>
 {
 'use strict';
-const T = ["같은 모집단, 다른 분류의 해상도", "나와 같은 사람 뽑기", "나랑 같은 사람, 나와라", "사주가 같은 사람은 518,400명 중 한 명", "사주 518,400개 지도 — 720×720 한 장"];
+const T = ["같은 모집단, 다른 분류의 해상도", "나와 같은 사람 뽑기", "나랑 같은 사람, 나와라", "사주가 같은 사람은 518,400명 중 한 명", "사주 518,400개 지도 — 720×720 한 장", "아이콘 하나가 900명"];
 const main = document.getElementById('main');
 const btns = [...document.querySelectorAll('#menu button')];
 let cur = -1;

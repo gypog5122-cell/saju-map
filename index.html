@@ -204,22 +204,22 @@ console.assert(document.querySelectorAll('#expanded-dots .selected-dot').length=
 <title>나와 같은 사람 뽑기</title>
 <meta name="claude:search" content="518,400명이 한 명씩 판정선을 지나가고, 무작위로 뽑은 기준점과 혈액형·별자리·16Personalities·사주가 같은 사람이 네 개의 눈금 비커에 한 알씩 떨어져 쌓이는 시뮬레이션 게임형 데이터시각화. 돋보기로 알갱이 하나하나를 볼 수 있고, 줄을 여러 번 세워 사주가 같은 사람이 0명·1명·2명 나올 확률을 히스토그램으로 확인한다. 유닛 차트, 모래시계, 뽑기 기계.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE  장난스럽게 시작해서 숫자로 끝나는 실험 — 결과는 매번 진짜 무작위
    IDEA   뽑기 기계 / 눈금 비커: 사람이 줄지어 지나가고 같은 유형만 알갱이로 떨어진다
    PICTURE 판정선을 지나는 사람들의 줄 + 같은 크기 비커 넷. 알갱이 하나 = 한 사람
    COLOUR 종이 #faf8f3 · 먹 #191714 · 베이지 사람 · 빨강 #b3261e(같은 유형)
    TYPE   Black Han Sans(제목·큰 수) + Noto Sans KR */
-:root{color-scheme:light;--paper:#faf8f3;--ink:#191714;--ink2:#4d4842;--muted:#8b8378;--rule:#e4ddcf;--line:#cfc5b2;--red:#b3261e;--sand:rgb(204,195,176)}
+:root{color-scheme:light;--paper:#faf8f3;--ink:#191714;--ink2:#4d4842;--muted:#8b8378;--rule:#e4ddcf;--line:#cfc5b2;--red:#b3261e;--sand:#cfc5b2}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font:15px/1.6 "Noto Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-x:clip;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1360px;margin:0 auto;padding-inline:max(3vw,14px)}
 .disp{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;letter-spacing:-.01em}
 button{font:inherit;font-size:14px;font-weight:700;height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;white-space:nowrap}
 button:hover{background:var(--ink);color:var(--paper)}
-button.go{background:var(--red);border-color:var(--red);color:#fff}
-button.go:hover{background:#8f1e18}
+button.go{background:var(--red);border-color:var(--red);color:var(--paper)}
+button.go:hover{background:var(--ink)}
 button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -245,7 +245,7 @@ h1 em{font-style:normal;color:var(--red)}
 .me .lab{font-size:13px;font-weight:800}
 .me .lab small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;flex:1}
-.chip{border:1.5px solid var(--red);color:var(--red);border-radius:6px;padding:4px 10px;font-weight:800;font-size:14px;background:#fff}
+.chip{border:1.5px solid var(--red);color:var(--red);border-radius:6px;padding:4px 10px;font-weight:800;font-size:14px;background:var(--paper)}
 .chip small{font-weight:500;color:var(--ink2);font-size:11px;margin-right:6px}
 .chip.sj{letter-spacing:.06em}
 </style>
@@ -253,7 +253,7 @@ h1 em{font-style:normal;color:var(--red)}
   <div class="me">
     <div class="lab">이번 기준점<small>무작위로 뽑았다 · 누가 되어도 기대값은 같다</small></div>
     <div class="chips" id="chips"></div>
-    <button id="bMe">기준점 다시 뽑기</button>
+
   </div>
 </div>
 
@@ -278,11 +278,13 @@ h1 em{font-style:normal;color:var(--red)}
     <button class="go" id="bRun">▶ 줄 세우기 시작</button>
     <button id="bEnd">⏭ 끝까지</button>
     <button id="bNew">↺ 새 줄 세우기</button>
-    <div class="stat"><span class="disp big" id="sPassed">0</span><span class="disp big" style="color:var(--muted)"> / 518,400명</span>
-      <small>판정선을 지나는 속도 <b id="sRate">—</b>명/초</small></div>
+    <button id="bMe">⟳ 기준점 다시 뽑기</button>
+    <div class="stat"><span class="disp big" id="sPassed">0</span><span class="disp big" style="color:var(--muted)"> / 518,400</span>
+      <small>판정선 통과 속도 <b id="sRate">—</b>명/초</small></div>
   </div>
   <div class="prog"><i id="pg"></i></div>
-  <div class="strip" id="strip"><canvas id="sc"></canvas><div class="card" id="card"></div></div>
+  <div class="cast" aria-live="polite"><span class="mic">중계</span><div class="card say" id="card"></div></div>
+  <div class="strip" id="strip"><canvas id="sc"></canvas></div>
 </div>
 
 <style>
@@ -293,7 +295,7 @@ h1 em{font-style:normal;color:var(--red)}
 .jar .cnt{display:flex;align-items:baseline;gap:6px;margin:2px 0 8px}
 .jar .cnt .disp{font-size:clamp(28px,3vw,44px);color:var(--red);line-height:1}
 .jar .cnt small{font-size:12px;color:var(--ink2)}
-.glass{position:relative;border:2px solid var(--ink);border-top:0;border-radius:0 0 14px 14px;padding:0 4px 4px;background:#fff}
+.glass{position:relative;border:2px solid var(--ink);border-top:0;border-radius:0 0 14px 14px;padding:0 4px 4px;background:var(--paper)}
 .glass::before,.glass::after{content:'';position:absolute;top:-2px;width:10px;height:2px;background:var(--ink)}
 .glass::before{left:-10px}.glass::after{right:-10px}
 .glass .in{position:relative}
@@ -301,21 +303,106 @@ h1 em{font-style:normal;color:var(--red)}
 .glass canvas.fx{position:absolute;inset:0;height:100%;cursor:zoom-in;touch-action:none}
 .jar .foot{font-size:12px;color:var(--ink2);margin-top:8px}
 .jar .foot b{color:var(--ink)}
-.loupe{position:fixed;width:170px;height:170px;border-radius:50%;border:2px solid var(--ink);box-shadow:0 6px 24px rgba(0,0,0,.18);background:#fff;pointer-events:none;display:none;z-index:20;overflow:hidden}
+.loupe{position:fixed;width:170px;height:170px;border-radius:50%;border:2px solid var(--ink);box-shadow:0 6px 24px rgba(0,0,0,.18);background:var(--paper);pointer-events:none;display:none;z-index:20;overflow:hidden}
 .loupe canvas{width:100%;height:100%}
-.toast{position:fixed;left:50%;top:22%;transform:translate(-50%,-10px) scale(.96);background:var(--red);color:#fff;padding:16px 26px;border-radius:14px;text-align:center;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;z-index:30;box-shadow:0 10px 40px rgba(179,38,30,.35)}
+.toast{position:fixed;left:50%;top:22%;transform:translate(-50%,-10px) scale(.96);background:var(--red);color:var(--paper);padding:16px 26px;border-radius:14px;text-align:center;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;z-index:30;box-shadow:0 10px 40px rgba(179,38,30,.35)}
 .toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
 .toast .disp{font-size:clamp(22px,3vw,34px);display:block}
 .toast small{font-size:13px}
 </style>
 <div class="wrap">
   <div class="jars" id="jars"></div>
-  <div style="font-size:12px;color:var(--muted)">비커 위에 마우스를 올리거나 눌러 보면 돋보기로 알갱이가 한 사람씩 보인다. 오른쪽 눈금은 1만 명마다.</div>
+  <div class="note">비커 위에 마우스를 올리거나 눌러 보면 돋보기로 알갱이가 한 사람씩 보인다. 오른쪽 눈금은 1만 명마다.</div>
 </div>
 <div class="loupe" id="loupe"><canvas id="lc" width="340" height="340"></canvas></div>
 <div class="toast" id="toast"></div>
 
 
+<style>
+.hd{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400}.lt{font-family:"Anton","Black Han Sans",sans-serif;font-weight:400;letter-spacing:.01em}.hj{font-family:"Noto Serif KR",serif;font-weight:900}
+
+header{padding:8px 0 4px}
+.kick{display:none}
+h1{font-size:clamp(20px,2vw,26px);line-height:1.2;margin:0 0 4px;text-wrap:balance}h1 br{display:none}h1 em::before{content:" "}
+h1 em{font-style:normal;color:var(--red)}
+.intro{font-size:11px;line-height:1.5;color:var(--ink2)}.intro summary{cursor:pointer;color:var(--muted)}.intro[open]{padding-bottom:6px}.intro[open] summary{margin-bottom:4px}
+.intro p{color:var(--ink2);max-width:66ch}
+.intro p b{color:var(--ink)}
+.assume{font-size:12.5px;color:var(--ink2);border-left:2px solid var(--red);padding-left:10px}
+.assume b{color:var(--ink)}
+@media(max-width:820px){.intro{grid-template-columns:1fr;gap:10px}}
+
+
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:5px 0 6px}.ctl button{height:32px;padding:0 11px;font-size:12px;border-radius:16px}
+.ctl .stat{margin-left:auto;text-align:right;line-height:1.1}
+.ctl .stat .big{font-size:20px}
+.ctl .stat small{display:inline-block;font-size:10px;color:var(--ink2);margin-left:10px}
+.ctl .stat b{color:var(--ink)}
+.prog{height:3px;background:var(--rule);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ink)}
+.cast{display:flex;gap:6px;align-items:baseline;margin-top:5px;min-height:20px}
+.cast .mic{flex:none;font-size:11px;font-weight:800;color:var(--paper);background:var(--ink);border-radius:3px;padding:1px 6px}
+.cast .say{font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.cast .say b{color:var(--red)}
+.strip{position:relative;height:104.5px;margin-top:2px}
+.strip canvas{position:absolute;inset:0;width:181.818182%;height:190px;transform:scale(.55);transform-origin:top left}
+
+
+.scl{display:none}.scl b{color:var(--red)}
+.jars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:6px 0 4px}
+@media(max-width:900px){.jars{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+.jar .top{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:32px}
+.jar .tag{color:var(--red);line-height:.95;white-space:nowrap}
+.jar .tag.lt{font-size:28px}
+.jar .tag.sym{font-size:30px}
+.jar .tag.hj{font-size:13px;letter-spacing:0;line-height:1.2}
+.jar .nm{text-align:right;font-size:11px;font-weight:800;line-height:1.3}
+.jar .nm small{display:block;font-weight:400;color:var(--muted);font-size:10px}
+.jar .cnt{display:flex;align-items:baseline;gap:5px;margin:2px 0 8px}
+.jar .cnt .lt{font-size:22px;line-height:1}
+.jar .cnt small{font-size:10px;color:var(--ink2)}
+.jar .quip{display:none}
+.glass{position:relative;border:2px solid var(--ink);border-top:0;border-radius:0 0 14px 14px;padding:0 4px 4px;background:var(--paper)}
+.glass::before,.glass::after{content:'';position:absolute;top:-2px;width:10px;height:2px;background:var(--ink)}
+.glass::before{left:-10px}.glass::after{right:-10px}
+.glass .in{position:relative}
+.glass canvas{display:block;width:100%}
+.glass canvas.fx{position:absolute;inset:0;height:100%;cursor:zoom-in;touch-action:none}
+.jar .foot{font-size:10px;color:var(--ink2);margin-top:4px;line-height:1.4;overflow-wrap:anywhere}
+.jar .foot b{color:var(--ink)}
+.note{font-size:10px;line-height:1.5;color:var(--muted);padding-bottom:8px}
+@media(max-width:900px){
+  .ctl .stat{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px}
+  .ctl .stat small{margin-left:4px}
+  .jar .top{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:4px;min-height:62px}
+  .jar .nm{text-align:left}
+  .jar .nm small{display:inline;margin-left:4px}
+  .jar .tag.hj{font-size:12px}
+}
+@media(max-width:480px){
+  .ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ctl button{height:36px;padding:0 6px;font-size:11px}
+  .ctl .stat{grid-column:1/-1;margin-left:0;justify-content:flex-end}
+  .ctl .stat .big{font-size:17px}
+  .cast .say{font-size:12px}
+  .jars{column-gap:18px;row-gap:14px}
+  .jar .nm{font-size:10px}
+  .jar .nm small{font-size:9px}
+  .jar .cnt{gap:4px;flex-wrap:wrap}
+  .jar .cnt .lt{font-size:20px}
+  .jar .cnt small{font-size:9px}
+}
+
+.me{display:none}
+.intro{display:block}
+.ctl .stat .disp,.jar .cnt .disp{font-family:"Anton","Black Han Sans",sans-serif;font-weight:400;letter-spacing:.01em}
+.jar .cnt .disp{font-size:22px;color:var(--ink);line-height:1}
+.jar h2.nm{display:block;letter-spacing:normal}
+.card{position:static;transform:none;background:none;padding:0;border:0;border-radius:0;white-space:normal;overflow-wrap:anywhere;pointer-events:auto}
+.card .no{color:var(--ink2)}
+.toast{max-width:92vw}
+@media(max-width:480px){.jar .cnt .disp{font-size:20px}}
+</style>
 <script>
 {
 'use strict';
@@ -340,8 +427,9 @@ function hs(i){let x=i>>>0;x^=x>>>16;x=Math.imul(x,0x7feb352d)>>>0;x^=x>>>15;x=M
 /* ── 기준점 ── */
 let me=[0,0,0,0];
 function pickMe(){ me=SYS.map(s=>Math.floor(Math.random()*s.n));
-  $('chips').innerHTML=SYS.map((s,j)=>`<span class="chip ${j===3?'sj':''}"><small>${s.name.replace('Personalities','P')}</small>${label(j,me[j])}</span>`).join(''); }
-pickMe(); $('bMe').onclick=pickMe;
+  $('chips').innerHTML=SYS.map((s,j)=>`<span class="chip ${j===3?'sj':''}"><small>${s.name.replace('Personalities','P')}</small>${label(j,me[j])}</span>`).join('');
+  jars.forEach((J,j)=>{ const tag=J.el.querySelector('.tag'); tag.className='tag '+(j===1?'sym':j===3?'hj':'lt'); tag.textContent=j===0?label(j,me[j]).replace('형',''):j===1?['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'][me[j]]+'︎':label(j,me[j]); }); }
+$('bMe').onclick=pickMe;
 
 /* ── 한 줄 뽑기: 다음 일치자까지의 간격을 기하분포로 ── */
 let seed, idx, sets, ptr=[0,0,0,0], drawn=[0,0,0,0], t=0, el=0, running=false, done=false, rate=0, parts=[[],[],[],[]];
@@ -360,21 +448,29 @@ function attr(i,j){ return sets[j].has(i) ? me[j] : (me[j]+1+Math.floor(hs(i*4+j
 /* ── 비커 ── */
 const jars=SYS.map((s,j)=>{
   const el=document.createElement('div'); el.className='jar';
-  el.innerHTML=`<h2>${s.name}<small>${s.sub}</small></h2>
+  el.innerHTML=`<div class="top"><span class="tag"></span><h2 class="nm">${s.name}<small>${s.sub}</small></h2></div>
     <div class="cnt"><span class="disp">0</span><small>명 · 기대 ${fmt(N/s.n)}</small></div>
     <div class="glass"><div class="in"><canvas class="fill"></canvas><canvas class="fx"></canvas></div></div>
-    <div class="foot">${j<3?`4명 중 1명 꼴`.replace('4',fmt(s.n)):'518,400명 중 1명 꼴'} — <b class="pct">0%</b> 찼다</div>`;
+    <div class="foot">${j<3?`4명 중 1명 꼴`.replace('4',fmt(s.n)):'518,400명 중 1명 꼴'} — <b class="pct">0%</b> (132,000명 기준)</div>`;
   $('jars').appendChild(el);
   const fill=el.querySelector('.fill'), fx=el.querySelector('.fx');
   return {el,fill,fx,ctx:fill.getContext('2d'),fctx:fx.getContext('2d'),num:el.querySelector('.disp'),pct:el.querySelector('.pct')};
 });
 let G={gd:1,cols:300,rows:440,dpr:1};
+let jarSize='';
 function layoutJars(){
-  const dpr=Math.min(devicePixelRatio||1,2), W=jars[0].el.querySelector('.in').clientWidth;
-  const g=Math.min(1,Math.sqrt(W*460/CAP)), gd=Math.max(1,Math.round(g*dpr));
-  const cols=Math.floor(W*dpr/gd), rows=Math.ceil(CAP/cols);
+  const inEl=jars[0].el.querySelector('.in');
+  const W=Math.max(32,inEl.clientWidth), dpr=Math.min(devicePixelRatio||1,2);
+  const top=inEl.getBoundingClientRect().top+scrollY;
+  const currentHeight=jars[0].fill.getBoundingClientRect().height;
+  const below=Math.max(72,Math.round(document.body.getBoundingClientRect().bottom+scrollY-(top+currentHeight)))+12;
+  const H=Math.round(Math.max(240,Math.min(620,innerHeight-top-below)));
+  const key=[W,H,dpr].join(':'); if(key===jarSize) return; jarSize=key;
+  // 같은 정사각 알갱이로 CAP 칸을 확보하고, 남은 화면 높이에 격자를 맞춘다.
+  const cols=Math.ceil(Math.sqrt(CAP*W/H)), rows=Math.ceil(CAP/cols);
+  const gd=Math.min(W*dpr/cols,H*dpr/rows);
   G={gd,cols,rows,dpr,Wd:cols*gd,Hd:rows*gd};
-  jars.forEach((J,j)=>{ for(const c of [J.fill,J.fx]){ c.width=G.Wd; c.height=G.Hd; }
+  jars.forEach((J,j)=>{ for(const c of [J.fill,J.fx]){ c.width=Math.ceil(G.Wd); c.height=Math.ceil(G.Hd); c.style.width=(G.Wd/dpr)+'px'; }
     J.fill.style.height=(G.Hd/dpr)+'px'; J.ctx.fillStyle='#b3261e'; drawn[j]=0; fillTo(j,ptr?ptr[j]:0); });
 }
 function fillTo(j,b){                    // 알갱이 drawn → b
@@ -408,10 +504,10 @@ function drawStrip(){
   for(let i=i0;i<=i1;i++){
     const x=cx-(t-i-1)*sp, passed=x<cx;
     if(sp>=14){
-      const h=Math.min(46,sp*.75); person(sx,x,base,h,passed?'#191714':'#ccc3b0');
+      const h=Math.min(46,sp*.75); person(sx,x,base,h,passed?'#191714':'#cfc5b2');
       if(passed && i<6000) for(let j=0;j<4;j++){ sx.fillStyle=sets[j].has(i)?'#b3261e':'#e4ddcf'; sx.fillRect(x-11+j*6,base-h-12,5,5); }
     }else{
-      const r=Math.max(.8,sp*.32); sx.fillStyle=passed?'#4d4842':'#ccc3b0';
+      const r=Math.max(.8,sp*.32); sx.fillStyle=passed?'#4d4842':'#cfc5b2';
       sx.beginPath(); sx.arc(x,base-6-((i*7919)%5)*3,r,0,7); sx.fill();
     }
   }
@@ -426,7 +522,7 @@ function card(){
   const c=$('card'), i=Math.floor(t)-1;
   if(i<0){ c.innerHTML='<b>첫 사람</b>이 판정선으로 걸어온다'; return; }
   if(rate>30){ c.innerHTML=`<b>${fmt(i+1)}번째</b> 사람까지 판정 · 너무 빨라 이제 이름표는 못 읽는다`; return; }
-  c.innerHTML=`<b>${fmt(i+1)}번째 사람</b><br>`+SYS.map((s,j)=>{ const v=attr(i,j), hit=v===me[j];
+  c.innerHTML=`<b>${fmt(i+1)}번째 사람</b> · `+SYS.map((s,j)=>{ const v=attr(i,j), hit=v===me[j];
     return `<span class="${hit?'hit':'no'}">${label(j,v)}${hit?' ✓':''}</span>`; }).join(' · ');
 }
 
@@ -437,14 +533,14 @@ jars.forEach((J,j)=>{
     if(px<0||py<0||px>b.width||py>b.height){ lp.style.display='none'; return; }
     lp.style.display='block'; lp.style.left=(e.clientX-85)+'px'; lp.style.top=(e.clientY-200)+'px';
     const {gd,cols,dpr,Hd}=G, c0=px*dpr/gd, r0=(Hd-py*dpr)/gd, cell=26, half=340/cell/2;
-    lx.fillStyle='#fff'; lx.fillRect(0,0,340,340);
+    lx.fillStyle='#faf8f3'; lx.fillRect(0,0,340,340);
     for(let r=Math.floor(r0-half)-1;r<=r0+half+1;r++) for(let c=Math.floor(c0-half)-1;c<=c0+half+1;c++){
       if(c<0||c>=cols||r<0) continue; const k=r*cols+c, X=170+(c+.5-c0)*cell, Y=170-(r+.5-r0)*cell;
       if(k<ptr[j]) person(lx,X,Y+cell*.42,cell*.82,'#b3261e');
       else { lx.fillStyle='#efe9dc'; lx.beginPath(); lx.arc(X,Y,1.6,0,7); lx.fill(); }
     }
     const k=Math.floor(r0)*cols+Math.floor(c0);
-    lx.fillStyle='rgba(25,23,20,.85)'; lx.fillRect(0,300,340,40); lx.fillStyle='#fff'; lx.font='700 20px "Noto Sans KR",sans-serif'; lx.textAlign='center';
+    lx.fillStyle='rgba(25,23,20,.85)'; lx.fillRect(0,300,340,40); lx.fillStyle='#faf8f3'; lx.font='700 20px "Noto Sans KR",sans-serif'; lx.textAlign='center';
     lx.fillText(k<ptr[j]?`${fmt(k+1)}번째로 떨어진 사람`:'아직 빈 자리',170,327);
   };
   J.fx.addEventListener('pointermove',show); J.fx.addEventListener('pointerdown',show);
@@ -517,7 +613,10 @@ $('bEnd').onclick=()=>{ if(done) return; running=false; t=N; update(true); finis
 $('bNew').onclick=()=>{ newLine(); };
 
 new ResizeObserver(()=>{ layoutJars(); }).observe($('jars'));
-layoutJars(); newLine(); requestAnimationFrame(loop);
+pickMe(); layoutJars(); newLine(); requestAnimationFrame(loop);
+addEventListener('resize',layoutJars);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(layoutJars);
+if(window.ResizeObserver) new ResizeObserver(layoutJars).observe(document.body);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const io=new IntersectionObserver(es=>{ if(es[0].isIntersecting && t===0 && !running){ setTimeout(()=>{ if(t===0&&!running) $('bRun').click(); },700); io.disconnect(); } },{threshold:.6});
   io.observe($('strip'));
@@ -1093,14 +1192,14 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 <title>사주가 같은 사람은 518,400명 중 한 명</title>
 <meta name="claude:search" content="518,400명을 한 사람씩 점과 사람 아이콘으로 찍고, 혈액형·별자리·16Personalities·사주 네 분류 체계에서 기준점과 같은 유형인 사람을 빨갛게 표시한 확대형 데이터시각화. 한 사람에서 출발해 전체로 줌아웃하며 같은 유형 인원이 어떻게 늘어나는지 실시간으로 센다. 흩어 보기와 모아 보기, 로그 눈금의 자취 그래프가 있다. 유닛 차트, 줌 가능한 도트맵.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE  담담한 학술 그래픽 — 주장은 수로, 장식 없이
    IDEA   518,400명을 한 사람씩 찍은 밭. 확대경으로 한 사람에서 전체까지 걸어 나간다
    PICTURE 같은 밭 네 장, 카메라 공유. 멀리선 면, 가까이선 점, 더 가까이선 사람 아이콘
    COLOUR 종이 #faf8f3 · 먹 #191714 · 베이지 점 · 빨강 #b3261e(같은 유형 / 기준점)
    TYPE   Noto Sans KR 하나, tabular 숫자 */
-:root{color-scheme:light;--paper:#faf8f3;--ink:#191714;--ink2:#4d4842;--muted:#8b8378;--rule:#e4ddcf;--line:#cfc5b2;--red:#b3261e;--dot:rgb(204,195,176)}
+:root{color-scheme:light;--paper:#faf8f3;--ink:#191714;--ink2:#4d4842;--muted:#8b8378;--rule:#e4ddcf;--line:#cfc5b2;--red:#b3261e;--dot:#cfc5b2}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font:15px/1.55 "Noto Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip;font-variant-numeric:tabular-nums lining-nums}
 b{font-weight:700}
@@ -1131,8 +1230,8 @@ h1{font-size:clamp(26px,3.4vw,42px);line-height:1.1;font-weight:800;letter-spaci
 button{font:inherit;font-size:13px;font-weight:700;color:var(--ink2);background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:0 13px;height:36px;cursor:pointer;white-space:nowrap}
 button:hover{border-color:var(--ink2);color:var(--ink)}
 button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-button.go{background:var(--red);border-color:var(--red);color:#fff}
-button.go:hover{background:#8f1e18;color:#fff}
+button.go{background:var(--red);border-color:var(--red);color:var(--paper)}
+button.go:hover{background:var(--ink);color:var(--paper)}
 .zoom{display:flex;align-items:center;gap:8px;flex:1 1 300px;max-width:520px}
 .zoom span{font-size:12px;color:var(--muted);white-space:nowrap}
 input[type=range]{flex:1;accent-color:var(--red);height:36px}
@@ -1141,13 +1240,14 @@ input[type=range]{flex:1;accent-color:var(--red);height:36px}
 .rd{font-size:12.5px;color:var(--ink2);white-space:nowrap;margin-left:auto}
 .rd b{color:var(--ink)}
 </style>
-<div class="bar"><div class="wrap">
+<div class="bar"><div class="wrap"><div class="ctl">
   <button class="go" id="bPlay">▶ 기준점에서 출발</button>
   <button id="bMode">모아 보기</button>
+  <div class="rd stat"><span class="lt big" id="rSeen">1</span><span class="lt big" style="color:var(--muted)"> / 518,400</span><small>화면 안 인원 · 한 사람 <b id="rPx">—</b>px</small></div>
+</div><div class="slider-row">
   <div class="zoom"><span>한 사람</span><input type="range" id="zr" min="0" max="1000" value="0" aria-label="확대 배율"><span>전체</span></div>
   <div class="stops" id="stops"></div>
-  <div class="rd">화면 안 <b id="rSeen">1</b>명 · 한 사람 <b id="rPx">—</b>px</div>
-</div></div>
+</div></div></div>
 
 <style>
 .stagebox{padding-top:14px;padding-bottom:4px}
@@ -1176,7 +1276,7 @@ input[type=range]{flex:1;accent-color:var(--red);height:36px}
 .nogl{display:none;padding:20px;border:1px solid var(--red);color:var(--red);margin-top:10px}
 </style>
 <div class="wrap stagebox">
-  <div class="cap" aria-live="polite"><div class="c1" id="c1">한 사람이 화면을 채운다. 이 사람이 비교 기준점이다.</div><div class="c2" id="c2">&nbsp;</div></div>
+  <div class="cap" aria-live="polite"><div class="cast"><span class="mic">중계</span><div class="c1 say" id="c1">한 사람이 화면을 채운다. 이 사람이 비교 기준점이다.</div></div><div class="c2" id="c2">&nbsp;</div></div>
   <div class="stage" id="stage">
     <canvas id="gl"></canvas><canvas id="ov"></canvas>
   </div>
@@ -1190,6 +1290,63 @@ input[type=range]{flex:1;accent-color:var(--red);height:36px}
 </div>
 
 
+<style>
+.hd{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400}.lt{font-family:"Anton","Black Han Sans",sans-serif;font-weight:400;letter-spacing:.01em}.hj{font-family:"Noto Serif KR",serif;font-weight:900}
+body{line-height:1.6}
+.wrap{max-width:1360px}
+
+header{padding:8px 0 4px}
+.kick{display:none}
+h1{font-size:clamp(20px,2vw,26px);line-height:1.2;margin:0 0 4px;text-wrap:balance}h1 br{display:none}h1 em::before{content:" "}
+h1 em{font-style:normal;color:var(--red)}
+.lede{font-size:11px;line-height:1.5;color:var(--ink2)}.lede summary{cursor:pointer;color:var(--muted)}.lede[open]{padding-bottom:6px}.lede[open] summary{margin-bottom:4px}
+.lede p{color:var(--ink2);max-width:66ch}
+.lede p b{color:var(--ink)}
+.assume{font-size:12.5px;color:var(--ink2);border-left:2px solid var(--red);padding-left:10px}
+.assume b{color:var(--ink)}
+@media(max-width:820px){.lede{grid-template-columns:1fr;gap:10px}}
+
+header{border-bottom:0}
+h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;letter-spacing:normal}
+.lede{display:block}.lede p{font-size:11px;line-height:1.5}
+
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:5px 0 6px}.ctl button{height:32px;padding:0 11px;font-size:12px;border-radius:16px}
+.ctl .stat{margin-left:auto;text-align:right;line-height:1.1}
+.ctl .stat .big{font-size:20px}
+.ctl .stat small{display:inline-block;font-size:10px;color:var(--ink2);margin-left:10px}
+.ctl .stat b{color:var(--ink)}
+.prog{height:3px;background:var(--rule);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ink)}
+.cast{display:flex;gap:6px;align-items:baseline;margin-top:5px;min-height:20px}
+.cast .mic{flex:none;font-size:11px;font-weight:800;color:var(--paper);background:var(--ink);border-radius:3px;padding:1px 6px}
+.cast .say{font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.cast .say b{color:var(--red)}
+.strip{position:relative;height:104.5px;margin-top:2px}
+.strip canvas{position:absolute;inset:0;width:181.818182%;height:190px;transform:scale(.55);transform-origin:top left}
+
+.bar{position:static;background:var(--paper);backdrop-filter:none;border:0}
+.bar .wrap{display:block;padding-top:0;padding-bottom:0}
+button{font:inherit;font-size:12px;font-weight:700;height:32px;padding:0 11px;border-radius:16px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink)}
+button:hover{background:var(--ink);color:var(--paper)}
+button.go{background:var(--red);border-color:var(--red);color:var(--paper)}
+button.go:hover{background:var(--ink)}
+.rd{white-space:normal}
+.slider-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:5px 0 6px;border-top:3px solid var(--rule)}
+.zoom{flex:1 1 200px;max-width:none;gap:6px}.zoom span{font-size:10px}
+input[type=range]{height:32px;min-width:0}
+.stops{gap:6px}.stops button{height:32px;padding:0 11px;font-size:12px;font-weight:700;border-radius:16px}
+.stagebox{padding-top:0;padding-bottom:8px}
+.cap{min-height:0;margin-bottom:6px;display:block}
+.cap .c1{font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.cap .c2{font-size:11px;line-height:1.5}
+.stage{gap:22px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ph{min-height:32px;margin-bottom:8px}.ph h2{font-size:11px;letter-spacing:normal}.ph small{font-size:10px}
+.pf{padding-top:4px}.pf .l{font-size:10px}.pf .n{font-family:"Anton","Black Han Sans",sans-serif;font-size:22px;font-weight:400;line-height:1}.pf .n small{font-family:"Noto Sans KR",sans-serif;font-size:10px}
+.tot{font-size:10px;line-height:1.4;margin-top:4px}
+.legend{font-size:10px;line-height:1.5;gap:6px 16px;margin-top:8px}
+@media(max-width:900px){.stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ctl .stat{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px}.ctl .stat small{margin-left:4px}.ph{flex-wrap:wrap}}
+@media(max-width:480px){.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ctl button,.stops button{height:36px;padding:0 6px;font-size:11px}.ctl .stat{grid-column:1/-1;margin-left:0;justify-content:flex-end}.ctl .stat .big{font-size:17px}.slider-row .zoom{flex-basis:100%}.stage{column-gap:18px;row-gap:14px}.cap .c1{font-size:12px}.pf{flex-wrap:wrap}.ph h2{font-size:10px}.ph small{font-size:9px}}
+</style>
 <script>
 {
 'use strict';
